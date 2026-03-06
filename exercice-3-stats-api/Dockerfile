@@ -10,8 +10,6 @@ FROM python:3.12-alpine AS runtime
 
 WORKDIR /app
 
-ENV PYTHONUNBUFFERED=1
-
 COPY --from=builder /venv /venv
 COPY app.py .
 
