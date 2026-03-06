@@ -74,8 +74,16 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quelle est la difference de taille entre `1.0.0` et `2.0.0` ?
+
+La V2 est plus lègère que la V1, malgré l'ajout de fonctionnalité, grâce au multistage build.
+
 - Pourquoi `pytest` ne doit pas rester dans l'image de production ?
+
+Pytest sert uniquement a tester, il n'est d'aucune aide en production et augmente artificielement la taille.
+
 - Comment recuperer explicitement la version `1.0.0` depuis Docker Hub ?
+
+Docker pull ralleman974/stats-api:1.0.0
 
 ## Criteres de validation
 

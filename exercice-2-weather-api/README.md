@@ -41,8 +41,18 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Pourquoi copier `package.json` avant le reste du code ?
+
+Parce que Docker met en cache les couches.
+Si seul le code change mais pas package.json, Docker réutilise la couche où les dépendances ont déjà été installées, donc le build est plus rapide.
+
 - Quelle difference de taille entre `node:18` et `node:18-alpine` ?
+
+node:18-alpine est beaucoup plus légère que node:18 
+
 - A quoi sert le tag `latest` ?
+
+Il sert a préciser la version la plus récente, latest peut changer a tous moment.
+De plus de base si aucun tag n'est présent docker utilise de base latest.
 
 ## Criteres de validation
 
