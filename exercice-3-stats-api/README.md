@@ -14,14 +14,14 @@ Tu dois publier plusieurs tags et faire en sorte que `latest` pointe vers la ver
 
 ### Travail a faire
 
-1. Creer une premiere version de l'application avec l'endpoint `/api/stats`.
-2. Utiliser un Dockerfile simple (sans multistage).
-3. Construire et tester l'image `tonusername/stats-api:1.0.0`.
-4. Publier cette version sur Docker Hub.
+1. Creer une premiere version de l'application avec l'endpoint `/api/stats`. FAIT
+2. Utiliser un Dockerfile simple (sans multistage). FAIT
+3. Construire et tester l'image `tonusername/stats-api:1.0.0`. FAIT
+4. Publier cette version sur Docker Hub. FAIT
 
 ### Test attendu
 
-Le calcul doit retourner au minimum:
+Le calcul doit retourner au minimum: FAIT
 - `count`
 - `sum`
 - `average`
@@ -30,7 +30,7 @@ Le calcul doit retourner au minimum:
 
 ## Partie 2 - Version 2.0.0 avec multistage
 
-### Evolution fonctionnelle
+### Evolution fonctionnelle FAIT
 
 Ajouter la route suivante dans `app.py`:
 
@@ -61,21 +61,21 @@ pytest==7.4.0
 
 ### Travail a faire
 
-1. Modifier le Dockerfile pour un build multistage:
-- Stage `builder`: base `python:3.12-slim`, installation des dependances de build/tests
-- Stage `runtime`: base `python:3.12-alpine`, copie uniquement de ce qui est necessaire en execution
+1. Modifier le Dockerfile pour un build multistage: FAIT
+- Stage `builder`: base `python:3.12-slim`, installation des dependances de build/tests FAIT
+- Stage `runtime`: base `python:3.12-alpine`, copie uniquement de ce qui est necessaire en execution FAIT
 
-2. Construire et tester la version `2.0.0`.
-3. Comparer la taille des images `1.0.0` et `2.0.0`.
-4. Publier `1.0.0`, `2.0.0` et mettre `latest` sur `2.0.0`.
+2. Construire et tester la version `2.0.0`. FAIT
+3. Comparer la taille des images `1.0.0` et `2.0.0`. FAIT
+4. Publier `1.0.0`, `2.0.0` et mettre `latest` sur `2.0.0`. FAIT
 
-Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
+Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`. FAIT
 
 ## Questions de reflexion
 
-- Quelle est la difference de taille entre `1.0.0` et `2.0.0` ?
-- Pourquoi `pytest` ne doit pas rester dans l'image de production ?
-- Comment recuperer explicitement la version `1.0.0` depuis Docker Hub ?
+- Quelle est la difference de taille entre `1.0.0` et `2.0.0` ? 15 MB environ
+- Pourquoi `pytest` ne doit pas rester dans l'image de production ? c'est un fichier de test qui se regenere tout seul a chaque lancement? 
+- Comment recuperer explicitement la version `1.0.0` depuis Docker Hub ? enfaisant un pull et precisant la version soit : docker pull habyssal/stats-api:1.0.0
 
 ## Criteres de validation
 
