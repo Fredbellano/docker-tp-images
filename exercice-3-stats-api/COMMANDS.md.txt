@@ -1,0 +1,32 @@
+construction de l'image
+docker build -t touffah/stats-api:1.0.0 .
+
+Test local et tag initial
+docker run -d -p 5000:5000 --name stats-v1 touffah/stats-api:1.0.0
+docker tag touffah/stats-api:1.0.0 touffah/stats-api:latest
+
+publication sur docker hub
+docker push touffah/stats-api:1.0.0
+docker push touffah/stats-api:latest
+
+Pour la V2 :
+
+constrcution de l'image V2
+docker build -t tonusername/stats-api:2.0.0 .
+
+test des nouveau endpoints
+docker rm -f stats-v1
+docker run -d -p 5000:5000 --name stats-v2 touffah/stats-api:2.0.0
+
+comparaison et mise a jour des tags
+docker images touffah/stats-api
+docker tag touffah.stats-api:2.0.0 touffah/stats-api:latest
+
+push final
+docker push touffah/stats-api:2.0.0
+docker push touffah/stats-api:latest
+
+rponses au questions de réflexion :
+L'image 2.0.0 est beaucoup plus légère car elle utilise python:3.12-alpine comme base, elle ne contient que le nécessaire
+pytest ne doit pas rester dans l'image car on veut réduire la surface et miniser le poids de l'image
+Pour récupérer la version 1.0.0 on fait : docker pull touffah/stats-api1.0.0

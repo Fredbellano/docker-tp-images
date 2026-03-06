@@ -1,0 +1,13 @@
+Création des fichiers : 
+type nul > .dockerignore / Dockerfile / package.json / index.js
+
+Construction de l'image :
+docker build -t touffah/weather-api:1.0.0
+
+Varification : 
+docker run -d -p 3000:3000 --name weather-app touffah/weather-api:1.0.O
+
+Publication sur le Docker hub : 
+docker login
+docker push touffah:weather-api:1.0.O
+docker tag touffah/weather-api:1.0.O touffah/weather-api:latest

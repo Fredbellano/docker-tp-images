@@ -1,0 +1,13 @@
+Commandes de l'exercice 1
+
+- Build de l'image : 
+docker build -t hello-flask:1.0.0 .
+
+- Creation du tag latest : 
+docker tag hello-flask:1.0.0 hello-flask:latest
+
+- Lancement du conteneur : 
+docker run -d -p 5000:5000 --name flask-app hello-flask:1.0.0
+
+- Vérification de la présence des tags : 
+docker images hello-flask
