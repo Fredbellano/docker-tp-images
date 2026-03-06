@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.git/
+.dockerignore
+Dockerfile
+README.md
+COMMANDS.md
+.pytest_cache/
+tests/

@@ -1,6 +1,6 @@
-docker build -t tonusername/weather-api:1.0.0 .
+docker build -t raiwli/weather-api:1.0.0 .
 
-docker run --name weather-api -p 3000:3000 tonusername/weather-api:1.0.0
+docker run --name weather-api -p 3000:3000 raiwli/weather-api:1.0.0
 
 # verifier si ca fonctionne
 curl http://localhost:3000/health
@@ -10,12 +10,12 @@ curl http://localhost:3000/api/weather/paris
 http://localhost:3000/health
 http://localhost:3000/api/weather/paris
 
-docker tag tonusername/weather-api:1.0.0 tonusername/weather-api:latest
+docker tag raiwli/weather-api:1.0.0 raiwli/weather-api:latest
 
 docker login
 
-docker push tonusername/weather-api:1.0.0
-docker push tonusername/weather-api:latest
+docker push raiwli/weather-api:1.0.0
+docker push raiwli/weather-api:latest
 
 docker images | findstr weather-api
 
